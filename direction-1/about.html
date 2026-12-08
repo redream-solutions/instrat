@@ -76,20 +76,25 @@
       <p class="growth__t">From 50 facilities in 2014 to over 5,000 today, and what comes next.</p>
     </div>
     <div class="growth__arc">
-      <svg class="growth__line" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M20 250 Q600 -70 1180 250" fill="none" stroke="var(--charcoal)" stroke-width="1.4" stroke-dasharray="2 6"/></svg>
-      <ol class="growth__pts">
-        <li class="gp" data-gp style="--x:1.67%;--y:96.15%"><button type="button"><span class="gp__y num">2014</span><span class="gp__v">50 facilities</span></button></li>
-        <li class="gp" data-gp style="--x:17.78%;--y:61.97%"><button type="button"><span class="gp__y num">2015</span><span class="gp__v">103 facilities</span></button></li>
-        <li class="gp" data-gp style="--x:33.89%;--y:41.45%"><button type="button"><span class="gp__y num">2016</span><span class="gp__v">189 facilities</span></button></li>
-        <li class="gp" data-gp style="--x:50.0%;--y:34.62%"><button type="button"><span class="gp__y num">2017</span><span class="gp__v">700+ facilities</span></button></li>
-        <li class="gp" data-gp style="--x:66.11%;--y:41.45%"><button type="button"><span class="gp__y num">2018</span><span class="gp__v">700+ facilities</span></button></li>
-        <li class="gp" data-gp style="--x:82.22%;--y:61.97%"><button type="button"><span class="gp__y num">2019</span><span class="gp__v">1,200+ facilities</span></button></li>
-        <li class="gp" data-gp style="--x:98.33%;--y:96.15%"><button type="button"><span class="gp__y num">2022 to date</span><span class="gp__v">5,000+ facilities</span></button></li>
-      </ol>
+      <div class="growth__plot">
+        <svg class="growth__line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100" fill="none" stroke="var(--charcoal)" stroke-width="1.4" stroke-dasharray="2 6" vector-effect="non-scaling-stroke"/></svg>
+        <ol class="growth__pts">
+          <li class="gp gp--first" data-gp style="--x:0.0%;--y:100.0%"><button type="button"><span class="gp__y num">2014</span><span class="gp__v">50 facilities</span></button></li>
+          <li class="gp" data-gp style="--x:16.67%;--y:44.44%"><button type="button"><span class="gp__y num">2015</span><span class="gp__v">103 facilities</span></button></li>
+          <li class="gp" data-gp style="--x:33.33%;--y:11.11%"><button type="button"><span class="gp__y num">2016</span><span class="gp__v">189 facilities</span></button></li>
+          <li class="gp" data-gp style="--x:50.0%;--y:0.0%"><button type="button"><span class="gp__y num">2017</span><span class="gp__v">700+ facilities</span></button></li>
+          <li class="gp" data-gp style="--x:66.67%;--y:11.11%"><button type="button"><span class="gp__y num">2018</span><span class="gp__v">700+ facilities</span></button></li>
+          <li class="gp" data-gp style="--x:83.33%;--y:44.44%"><button type="button"><span class="gp__y num">2019</span><span class="gp__v">1,200+ facilities</span></button></li>
+          <li class="gp gp--last" data-gp style="--x:100.0%;--y:100.0%"><button type="button"><span class="gp__y num">2022<small>to date</small></span><span class="gp__v">5,000+ facilities</span></button></li>
+        </ol>
+      </div>
       <div class="growth__notes">
 <p class="gn" data-gn><b class="num">2014 · 50 facilities</b><span>Incorporated in Nigeria to take the work from pilot to scale, four years after InStrat was founded in the United States.</span></p><p class="gn" data-gn><b class="num">2015 · 103 facilities</b></p><p class="gn" data-gn><b class="num">2016 · 189 facilities</b><span>VTR Mobile is built for health workers who had had no training since their first day on the job. In Bayelsa, electronic records are piloted in 12 facilities and over 700 health workers are trained with videos made in the state.</span></p><p class="gn" data-gn><b class="num">2017 · 700+ facilities</b><span>Seven states, and disease surveillance is added: the start of what is now EWS.</span></p><p class="gn" data-gn><b class="num">2018 · 700+ facilities</b><span>Satellite-connected records reach off-grid facilities with UK Space Agency support.</span></p><p class="gn" data-gn><b class="num">2019 · 1,200+ facilities</b><span>MedStrat HIS goes live for state health insurance. EWS is piloted on the legacy USAID-funded TB LON project in 14 states, then scaled nationally by the NTBLCP with Global Fund support. Lagos State begins training its nurses on VTR Mobile in 2021.</span></p><p class="gn" data-gn><b class="num">2022 to date · 5,000+ facilities</b><span>Five service platforms, TB surveillance in 36+ states, NHMIS MRS in 27 states, over 50,000 health workers trained, and our own servers and AI in Nigeria.</span></p>      </div>
     </div>
-    <div class="growth__next"><p class="label label--orange">What comes next</p><p>Zaari AI, our assistant trained on InStrat’s own health data, and SISAF in Cameroon, owned and run by Cameroonians.</p></div>
+    <div class="growth__foot">
+      <div class="growth__next"><p class="label label--orange">What comes next</p><p>Zaari AI, our assistant trained on InStrat’s own health data, and SISAF in Cameroon, owned and run by Cameroonians.</p></div>
+      <div class="growth__prog" aria-hidden="true"><span>2014</span><i><b data-gprog></b></i><span>Today</span></div>
+    </div>
   </div>
 </section>
 
@@ -131,7 +136,8 @@
       </ol>
     </div>
     <div class="steps__media">
-<figure class="steps__img is-on" data-step-img><img src="../assets/img/ondo-training-slide.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/tablet-closeup.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/handover.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/nurses-training.webp" alt="" loading="lazy"></figure>      <p class="steps__cap">A deployment, from briefing to go-live to support visit</p>
+      <div class="steps__frame"><figure class="steps__img is-on" data-step-img><img src="../assets/img/ondo-training-slide.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/tablet-closeup.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/handover.webp" alt="" loading="lazy"></figure><figure class="steps__img" data-step-img><img src="../assets/img/nurses-training.webp" alt="" loading="lazy"></figure></div>
+      <p class="steps__cap">A deployment, from briefing to go-live to support visit</p>
     </div>
   </div>
 </section>
@@ -211,7 +217,7 @@
       <div class="infra__txt">
         <p class="label label--green" data-rv>Infrastructure and data</p>
         <h2 class="h2" data-split>Our own servers. Health data stays in the country where it is generated.</h2>
-        <p data-rv>InStrat owns and runs the application, database and AI servers behind its platforms, and they are in Nigeria. Data generated in facilities and communities by CommTB, NHMIS MRS and our other platforms feeds our own analytics and AI, trained on real-time data, by us, for Nigeria’s health system. Access is role-based and data is protected at every step.</p>
+        <p data-rv>InStrat owns and runs the application, database and AI servers behind its platforms. Health data is held in the country where it is generated, under that country’s data protection law, not with overseas providers. Access is role-based, and data is protected at every step.</p>
       </div>
       <figure class="infra__dia" data-rv>
         <svg viewBox="0 0 560 220" data-flow="5" aria-hidden="true">
@@ -221,7 +227,7 @@
           <g><path d="M244 72H316V108A36 36 0 0 1 280 144H244V108A36 36 0 0 1 244 72Z" fill="var(--instrat-green)" transform="translate(0 2)"/><circle cx="302" cy="84" r="20" fill="var(--instrat-orange)" style="mix-blend-mode:multiply"/></g>
           <g fill="none" stroke="#fff" stroke-width="2"><rect x="446" y="82" width="88" height="56" rx="6"/><path d="M462 124v-12M478 124v-22M494 124v-16M510 124v-28"/></g>
         </svg>
-        <figcaption><span>Health worker’s device</span><span>InStrat servers in Nigeria</span><span>Programme managers and decision-makers</span></figcaption>
+        <figcaption><span>Health worker’s device</span><span>InStrat-owned servers, in-country</span><span>Programme managers and decision-makers</span></figcaption>
       </figure>
     </div>
   </div>

@@ -66,7 +66,8 @@
       var ring = $('[data-ring]', arc), pool = $$('[data-pid]', arc), tabs = $$('[data-arc-tab]', arc);
       var nowName = $('[data-now-name]', arc), nowGroup = $('[data-now-group]', arc);
       var groupNames = {}; tabs.forEach(function (t) { groupNames[t.getAttribute('data-arc-tab')] = t.querySelector('b').textContent; });
-      var items = [], idx = 0, timer = null, hold = false;
+      var items = [], idx = 0, timer = null, hold = false, shown = 0, onScreen = !('IntersectionObserver' in window);
+      if (!onScreen) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(arc);
       var layout = function () {
         var W = ring.parentElement.clientWidth, n = items.length; if (!n || window.innerWidth <= 760) return;
         var s = Math.max(70, Math.min(104, W / (n + 1.6))), R = Math.max(W * 0.62, 520), cy = R;
@@ -85,7 +86,7 @@
         layout();
       };
       var fill = function (g) {
-        ring.innerHTML = ''; items = [];
+        ring.innerHTML = ''; items = []; shown = 0;
         pool.filter(function (p) { return p.getAttribute('data-group') === g; }).forEach(function (p) {
           var li = document.createElement('li'); li.setAttribute('data-name', p.getAttribute('data-name')); li.setAttribute('data-group', g); li.tabIndex = 0;
           var im = p.cloneNode(); im.removeAttribute('data-pid'); im.removeAttribute('loading'); li.appendChild(im);
@@ -102,7 +103,18 @@
       });
       fill(tabs[0].getAttribute('data-arc-tab'));
       window.addEventListener('resize', layout);
-      if (!reduce) timer = setInterval(function () { if (!hold && !document.hidden) focus(idx + 1); }, 3200);
+      /* Every logo in a group gets its turn, then the arc moves on to the next group, and back to the first */
+      var nextGroup = function () {
+        var k = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+        var t = tabs[(k + 1) % tabs.length];
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+        fill(t.getAttribute('data-arc-tab'));
+      };
+      if (!reduce) timer = setInterval(function () {
+        if (hold || document.hidden || !onScreen) return;
+        shown++;
+        if (shown >= items.length) nextGroup(); else focus(idx + 1);
+      }, 3000);
     }
 
     /* Globe: Brand Bible colours on cream; chips select a place; a line joins marker and card */
@@ -123,15 +135,18 @@
           wire.setAttribute('points', x.toFixed(1) + ',' + y.toFixed(1) + ' ' + x.toFixed(1) + ',' + ey.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1));
         }
       });
-      var chips = $$('[data-place]');
+      var chips = $$('[data-place]'), cur = 0;
       var pick = function (id) {
-        var k = places.findIndex(function (p) { return p.id === id; });
+        var k = places.findIndex(function (p) { return p.id === id; }); cur = k;
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-place') === id)); });
         $$('[data-gcard-p]', card).forEach(function (p) { p.hidden = p.getAttribute('data-gcard-p') !== id; });
         if (motion) gsap.fromTo(card, { y: 12, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
         g.select(k);
       };
-      chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.getAttribute('data-place')); }); });
+      /* The globe tours the places on its own, every 7 seconds, while the section is on screen */
+      var tour = K.autoTour(stage.closest('section'), function () { pick(places[(cur + 1) % places.length].id); }, { every: 7000, holds: [$('.glob__chips'), card] });
+      chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.getAttribute('data-place')); tour.touch(); }); });
+      canvas.addEventListener('pointerdown', function () { tour.touch(); });
       pick('united-kingdom');
     }
 
@@ -145,10 +160,18 @@
       };
       setYear(pts.length - 1);
       pts.forEach(function (p, j) { p.addEventListener('click', function () { setYear(j); }); });
+      var prog = $('[data-gprog]', growth);
       if (motion && window.innerWidth > 900) {
+        growth.classList.add('is-pinned');
+      }
+      /* Only hold the section if everything fits on this screen; otherwise it stays a normal section with clickable years */
+      if (growth.classList.contains('is-pinned') && growth.offsetHeight > window.innerHeight + 2) growth.classList.remove('is-pinned');
+      if (growth.classList.contains('is-pinned')) {
         setYear(0);
-        ScrollTrigger.create({ trigger: growth, start: 'top top', end: '+=' + (pts.length * 55) + '%', pin: true, scrub: true,
-          onUpdate: function (s) { setYear(Math.min(pts.length - 1, Math.floor(s.progress * pts.length))); } });
+        if (prog) prog.style.setProperty('--p', 0.02);
+        /* About 1.4 screens of scrolling moves through all seven years; the progress line shows how far is left */
+        ScrollTrigger.create({ trigger: growth, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 1.4); }, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: function (s) { setYear(Math.min(pts.length - 1, Math.floor(s.progress * pts.length * 0.999))); if (prog) prog.style.setProperty('--p', Math.max(0.02, s.progress)); } });
       }
     }
 
@@ -159,9 +182,11 @@
       var on = function (k) { items2.forEach(function (s, j) { s.classList.toggle('is-on', j === k); }); pics.forEach(function (p, j) { p.classList.toggle('is-on', j === k); }); };
       on(0);
       items2.forEach(function (s, j) { s.querySelector('button').addEventListener('click', function () { on(j); }); });
-      if (motion && window.innerWidth > 900) {
-        ScrollTrigger.create({ trigger: steps, start: 'top 12%', end: '+=' + (items2.length * 50) + '%', pin: true, scrub: true,
-          onUpdate: function (s) { on(Math.min(items2.length - 1, Math.floor(s.progress * items2.length))); } });
+      if (motion && window.innerWidth > 900) steps.classList.add('is-pinned');
+      if (steps.classList.contains('is-pinned') && steps.offsetHeight > window.innerHeight + 2) steps.classList.remove('is-pinned');
+      if (steps.classList.contains('is-pinned')) {
+        ScrollTrigger.create({ trigger: steps, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 1.1); }, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: function (s) { on(Math.min(items2.length - 1, Math.floor(s.progress * items2.length * 0.999))); } });
       }
     }
 

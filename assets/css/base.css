@@ -125,3 +125,4 @@ ul,ol{padding:0;list-style:none}
   .ds-scale{font-size:14px}
   .ds-scale span[style]{font-size:26px!important}
 }
+.ds-row--bar{padding:0;background:none;overflow:hidden}

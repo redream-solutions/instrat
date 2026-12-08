@@ -10,41 +10,80 @@
 </head>
 <body class="d2 pg-home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" data-header data-hide-on-scroll>
-  <div class="hdr__in wrap">
-    <a class="hdr__logo" href="index.html" aria-label="InStrat home"><img src="../assets/logos/instrat-colour.svg" alt="InStrat Global Health Solutions" width="150" height="44"></a>
-    <nav class="hdr__nav" aria-label="Main">
-<a href="about.html">About</a><button type="button" class="hdr__drop" data-menu-toggle="plat-menu" aria-expanded="false" aria-controls="plat-menu">Service platforms <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<a href="#work">Our work</a><a href="#partners">Clients &amp; partners</a><a href="#insights">Insights</a>    </nav>
-    <div class="hdr__end">
-      <ul class="pills"><li><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/" target="_blank" rel="noopener">X</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li></ul>
-      <a class="btn btn--orange" href="mailto:info@instratghs.com?subject=Talk%20to%20InStrat">Talk to InStrat</a>
-      <button class="hdr__burger" type="button" data-menu-toggle="m-menu" aria-expanded="false" aria-controls="m-menu"><span class="vh">Menu</span><svg class="ic i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M9 17h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    </div>
+<!-- Segmented bar, carried over from the first InStrat prototype -->
+<header class="hdr" data-header>
+  <div class="bar">
+    <a class="cell brand" href="index.html" aria-label="InStrat home"><img src="../assets/logos/instrat-colour.svg" alt="InStrat Global Health Solutions" width="150" height="44"></a>
+    <nav class="cells" aria-label="Main">
+<a class="cell nl" href="about.html"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a><button type="button" class="cell nl" data-menu-toggle="plat-menu" aria-expanded="false" aria-controls="plat-menu"><span class="roll"><span>Service platforms</span><span aria-hidden="true">Service platforms</span></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="cell nl" href="#work"><span class="roll"><span>Our work</span><span aria-hidden="true">Our work</span></span></a><a class="cell nl" href="#partners"><span class="roll"><span>Clients &amp; partners</span><span aria-hidden="true">Clients &amp; partners</span></span></a><a class="cell nl" href="#insights"><span class="roll"><span>Insights</span><span aria-hidden="true">Insights</span></span></a>    </nav>
+    <div class="cell social" aria-label="InStrat on social media"><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener" aria-label="InStrat on LinkedIn" title="LinkedIn"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2h3v9.5h-3zM6.8 4.6a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5ZM10.2 9.2h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3 0 3.6 2 3.6 4.6v5.2h-3V14c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-3z" fill="currentColor"/></svg></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="InStrat on X" title="X"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4.2l3.9 5.4 4.6-5.4h1.6l-5.5 6.5 6.3 8.5h-4.2l-4.2-5.8-5 5.8H4.6l5.9-6.9z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="InStrat on Instagram" title="Instagram"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="InStrat on Facebook" title="Facebook"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.4-1.4h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4V13h2.4v7z" fill="currentColor"/></svg></a></div>
+    <a class="cell cta" href="mailto:info@instratghs.com?subject=Talk%20to%20InStrat"><span class="b-fill" aria-hidden="true"></span><span class="cta__l">Talk to InStrat</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="cell menu-cell" type="button" data-menu-toggle="m-menu" aria-expanded="false" aria-controls="m-menu" aria-label="Menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
   </div>
-  <div class="drop" id="plat-menu" data-menu>
-    <div class="wrap drop__in">
-      <div class="drop__col"><p>Field and point-of-care data capture</p>
-        <ul><li><a href="commtb.html"><b>CommTB</b><span>Community TB screening</span></a></li><li><a href="#" data-soon="NHMIS MRS"><b>NHMIS MRS</b><span>Primary health care records</span></a></li><li><a href="#" data-soon="MedStrat HIS"><b>MedStrat HIS</b><span>Health insurance administration</span></a></li><li><a href="#" data-soon="SISAF"><b>SISAF</b><span>Health information system, Cameroon</span></a></li></ul>
+  <div class="mega" id="plat-menu" data-menu data-mega>
+    <div class="mega__in">
+      <div class="mega__list">
+        <div class="mega__grp"><p>Field and point-of-care data capture</p>
+<a class="mi" href="commtb.html" data-mi="CommTB"><span><b>CommTB</b><small>Community TB screening</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mi" href="#" data-soon="NHMIS MRS" data-mi="NHMIS MRS"><span><b>NHMIS MRS</b><small>Primary health care records</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mi" href="#" data-soon="MedStrat HIS" data-mi="MedStrat HIS"><span><b>MedStrat HIS</b><small>Health insurance administration</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mi" href="#" data-soon="SISAF" data-mi="SISAF"><span><b>SISAF</b><small>Health information system, Cameroon</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>        </div>
+        <div class="mega__grp"><p>Data integration and AI</p>
+<a class="mi" href="#" data-soon="EWS" data-mi="EWS"><span><b>EWS</b><small>Early Warning System</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mi" href="https://zaari.ai" target="_blank" rel="noopener" data-mi="Zaari AI"><span><b>Zaari AI</b><small>AI assistant</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>        </div>
+        <div class="mega__grp"><p>Training and capacity building</p>
+<a class="mi" href="#" data-soon="VTR Mobile" data-mi="VTR Mobile"><span><b>VTR Mobile</b><small>Health worker training</small></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>        </div>
       </div>
-      <div class="drop__col"><p>Data integration and AI</p>
-        <ul><li><a href="#" data-soon="EWS"><b>EWS</b><span>Early Warning System</span></a></li><li><a href="https://zaari.ai" target="_blank" rel="noopener"><b>Zaari AI</b><span>AI assistant</span></a></li></ul>
+      <div class="mega__prev">
+        <div class="mp" data-mp="CommTB" >
+          <p class="mp__g">Field and point-of-care data capture</p>
+          <p class="mp__n">CommTB</p>
+          <p class="mp__d">Offline mobile screening for TB in communities and health facilities, reporting in real time to the national TB programme.</p>
+<p class="mp__pl">Problem it solves</p><p class="mp__p">TB cases missed because screening was recorded on paper, or in systems that did not connect.</p>        </div>
+        <div class="mp" data-mp="NHMIS MRS" hidden>
+          <p class="mp__g">Field and point-of-care data capture</p>
+          <p class="mp__n">NHMIS MRS</p>
+          <p class="mp__d">Electronic medical records for primary health care, deployed under federal ownership across 27 states.</p>
+<p class="mp__pl">Problem it solves</p><p class="mp__p">Patient records on paper, decisions without data.</p>        </div>
+        <div class="mp" data-mp="MedStrat HIS" hidden>
+          <p class="mp__g">Field and point-of-care data capture</p>
+          <p class="mp__n">MedStrat HIS</p>
+          <p class="mp__d">Runs a state health insurance scheme end to end: enrolment, providers, claims and reporting. Built by InStrat and in daily use since 2019.</p>
+<p class="mp__pl">Problem it solves</p><p class="mp__p">Health insurance run on paper.</p>        </div>
+        <div class="mp" data-mp="SISAF" hidden>
+          <p class="mp__g">Field and point-of-care data capture</p>
+          <p class="mp__n">SISAF</p>
+          <p class="mp__d">A health management information system adapted from NHMIS MRS, piloted in health centres in Cameroon as a dedicated instance owned and run by Cameroonians.</p>
+        </div>
+        <div class="mp" data-mp="EWS" hidden>
+          <p class="mp__g">Data integration and AI</p>
+          <p class="mp__n">EWS</p>
+          <p class="mp__d">Data, intelligence, action. EWS sits beside CommTB, reads its screening data, flags TB hotspots and alerts teams, so contact tracing starts where the cases are.</p>
+<p class="mp__pl">Problem it solves</p><p class="mp__p">TB case finding by guesswork.</p>        </div>
+        <div class="mp" data-mp="Zaari AI" hidden>
+          <p class="mp__g">Data integration and AI</p>
+          <p class="mp__n">Zaari AI</p>
+          <p class="mp__d">A language model trained on InStrat’s own health data, giving programme teams answers, reports and insights in seconds.</p>
+        </div>
+        <div class="mp" data-mp="Health data and analytics" hidden>
+          <p class="mp__g">Data integration and AI</p>
+          <p class="mp__n">Health data and analytics</p>
+          <p class="mp__d">Programme dashboards and analysis that bring platform data together for programme and policy decisions.</p>
+        </div>
+        <div class="mp" data-mp="VTR Mobile" hidden>
+          <p class="mp__g">Training and capacity building</p>
+          <p class="mp__n">VTR Mobile</p>
+          <p class="mp__d">A virtual classroom on the health worker’s own phone, tablet or laptop: courses, tests and instant certificates, online or offline. Over 50,000 health workers trained.</p>
+<p class="mp__pl">Problem it solves</p><p class="mp__p">Health workers left without training for years.</p>        </div>
+        <a class="mega__all" href="#platforms">All service platforms <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="drop__col"><p>Training and capacity building</p>
-        <ul><li><a href="#" data-soon="VTR Mobile"><b>VTR Mobile</b><span>Health worker training</span></a></li></ul>
-      </div>
-      <a class="drop__all" href="#platforms">All service platforms <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </header>
 
 <div class="mmenu" id="m-menu" data-menu data-overlay>
-  <div class="mmenu__top wrap"><img src="../assets/logos/instrat-colour.svg" alt="" width="130" height="38"><button type="button" data-menu-toggle="m-menu" aria-label="Close menu"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   <nav class="wrap mmenu__nav" aria-label="Menu">
     <a href="index.html">Home</a>
 <a href="about.html">About</a><a href="#work">Our work</a><a href="#partners">Clients &amp; partners</a><a href="#insights">Insights</a>    <p>Service platforms</p>
-<a class="mmenu__sub" href="commtb.html">CommTB</a><a class="mmenu__sub" href="#" data-soon="NHMIS MRS">NHMIS MRS</a><a class="mmenu__sub" href="#" data-soon="MedStrat HIS">MedStrat HIS</a><a class="mmenu__sub" href="#" data-soon="SISAF">SISAF</a><a class="mmenu__sub" href="#" data-soon="EWS">EWS</a><a class="mmenu__sub" href="https://zaari.ai" target="_blank" rel="noopener">Zaari AI</a><a class="mmenu__sub" href="#" data-soon="VTR Mobile">VTR Mobile</a>  </nav>
-  <div class="wrap mmenu__foot"><a class="btn btn--orange" href="mailto:info@instratghs.com?subject=Talk%20to%20InStrat">Talk to InStrat</a><ul class="pills"><li><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/" target="_blank" rel="noopener">X</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+<a class="mmenu__sub" href="commtb.html">CommTB<span>Community TB screening</span></a><a class="mmenu__sub" href="#" data-soon="NHMIS MRS">NHMIS MRS<span>Primary health care records</span></a><a class="mmenu__sub" href="#" data-soon="MedStrat HIS">MedStrat HIS<span>Health insurance administration</span></a><a class="mmenu__sub" href="#" data-soon="SISAF">SISAF<span>Health information system, Cameroon</span></a><a class="mmenu__sub" href="#" data-soon="EWS">EWS<span>Early Warning System</span></a><a class="mmenu__sub" href="https://zaari.ai" target="_blank" rel="noopener">Zaari AI<span>AI assistant</span></a><a class="mmenu__sub" href="#" data-soon="VTR Mobile">VTR Mobile<span>Health worker training</span></a>  </nav>
+  <div class="wrap mmenu__foot"><a class="btn btn--orange" href="mailto:info@instratghs.com?subject=Talk%20to%20InStrat">Talk to InStrat</a><div class="soc"><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener" aria-label="InStrat on LinkedIn"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2h3v9.5h-3zM6.8 4.6a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5ZM10.2 9.2h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3 0 3.6 2 3.6 4.6v5.2h-3V14c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-3z" fill="currentColor"/></svg></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="InStrat on X"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4.2l3.9 5.4 4.6-5.4h1.6l-5.5 6.5 6.3 8.5h-4.2l-4.2-5.8-5 5.8H4.6l5.9-6.9z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="InStrat on Instagram"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="InStrat on Facebook"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.4-1.4h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4V13h2.4v7z" fill="currentColor"/></svg></a></div></div>
 </div>
 
 <main id="main">
@@ -199,7 +238,7 @@
     <div class="priv__head">
       <p class="label" data-rv>Data privacy and security</p>
       <h2 class="h2" data-split>Health data stays in the country where it is generated</h2>
-      <p data-rv>InStrat owns the servers its platforms and AI run on, and they are in Nigeria. Health data generated in Nigerian facilities and communities stays in Nigeria, not with overseas providers.</p>
+      <p data-rv>InStrat owns the servers its platforms and AI run on. Health data stays in the country where it is generated, not with overseas providers.</p>
     </div>
     <ul class="priv__pts">
 <li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.5 7.5 9.5 4.3-1 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Data stays in-country</h3><p>Patient and programme data is held on InStrat’s own servers, in the country where it is generated.</p></li><li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9.5 16a3.6 3.6 0 0 1 5 0M12 19.5h.01M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Built to work offline</h3><p>Offline first has been our design default for nearly ten years. Our apps work without a signal and sync when one returns.</p></li><li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1M9 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM15.5 4.6a3 3 0 0 1 0 5.8M20 19v-1a4 4 0 0 0-3-3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Support in the field, in local languages</h3><p>State teams across Nigeria’s six geopolitical zones support users in person and in the languages they work in.</p></li>    </ul>
@@ -221,7 +260,7 @@
         <div class="chat__a" data-chat-a><span class="chat__av"><img src="../assets/logos/instrat-icon.svg" alt="" width="22" height="22"></span><p>Here is a ward-by-ward summary of recent screening activity, with the areas EWS has flagged for follow-up and the teams assigned to each.</p></div>
       </div>
       <div class="chat__in"><span>Ask Zaari about your programme data</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="chat__try"><button type="button" data-chat-chip>Which wards should screening teams visit first this month?</button><button type="button" data-chat-chip>Summarise training completion by state for this quarter.</button><button type="button" data-chat-chip>How has case finding changed since the last alert?</button></div>
+      <div class="chat__try"><p>Try asking</p><button type="button" data-chat-chip><span>Which wards should screening teams visit first this month?</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-chat-chip><span>Summarise training completion by state for this quarter.</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-chat-chip><span>How has case finding changed since the last alert?</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -291,8 +330,10 @@
       <div><p class="label" data-rv>Around the world</p><h2 class="h2" data-split>Global Collaborations and Projects</h2></div>
       <div>
         <p data-rv>We work with partners, institutions and health programmes across borders, combining global expertise with local experience to strengthen healthcare delivery.</p>
-        <div class="map__chips" data-rv>
-<button type="button" class="chip" data-map-pick="nigeria">Nigeria</button><button type="button" class="chip" data-map-pick="cameroon">Cameroon</button><button type="button" class="chip" data-map-pick="ghana">Ghana</button><button type="button" class="chip" data-map-pick="sierra-leone">Sierra Leone</button><button type="button" class="chip" data-map-pick="madagascar">Madagascar</button><button type="button" class="chip" data-map-pick="united-kingdom">United Kingdom</button><button type="button" class="chip" data-map-pick="united-states">United States</button><button type="button" class="chip" data-map-pick="belgium">Belgium</button><button type="button" class="chip" data-map-pick="india">India</button>        </div>
+        <div class="map__tabs" data-rv aria-label="Choose a country">
+          <div><p>Projects</p><div><button type="button" class="tab" data-map-pick="nigeria">Nigeria</button><button type="button" class="tab" data-map-pick="cameroon">Cameroon</button><button type="button" class="tab" data-map-pick="ghana">Ghana</button><button type="button" class="tab" data-map-pick="sierra-leone">Sierra Leone</button><button type="button" class="tab" data-map-pick="madagascar">Madagascar</button></div></div>
+          <div><p>Collaborations</p><div><button type="button" class="tab" data-map-pick="united-kingdom">United Kingdom</button><button type="button" class="tab" data-map-pick="united-states">United States</button><button type="button" class="tab" data-map-pick="belgium">Belgium</button><button type="button" class="tab" data-map-pick="india">India</button></div></div>
+        </div>
       </div>
     </div>
     <div class="map__stage" data-rv>
@@ -435,9 +476,9 @@
       <div><p class="ftr__h">Legal</p><ul><li><a href="#" data-soon="Privacy">Privacy</a></li><li><a href="#" data-soon="Terms">Terms</a></li></ul></div>
       <div><p class="ftr__h">Contact</p><ul><li><a href="mailto:info@instratghs.com">info@instratghs.com</a></li><li><a href="https://wa.me/2347033791230" target="_blank" rel="noopener">WhatsApp +234 703 379 1230</a></li><li>Abuja office, Nigeria</li></ul></div>
     </div>
-    <div class="ftr__base"><p>© 2026 InStrat Global Health Solutions. All rights reserved.</p><ul class="pills pills--w"><li><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/" target="_blank" rel="noopener">X</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    <div class="ftr__base"><p>© 2026 InStrat Global Health Solutions. All rights reserved.</p><div class="soc soc--w"><a href="https://www.linkedin.com/company/instrat-global-health-solutions" target="_blank" rel="noopener" aria-label="InStrat on LinkedIn" title="LinkedIn"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 9.2h3v9.5h-3zM6.8 4.6a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5ZM10.2 9.2h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3 0 3.6 2 3.6 4.6v5.2h-3V14c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-3z" fill="currentColor"/></svg></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="InStrat on X" title="X"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4.2l3.9 5.4 4.6-5.4h1.6l-5.5 6.5 6.3 8.5h-4.2l-4.2-5.8-5 5.8H4.6l5.9-6.9z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="InStrat on Instagram" title="Instagram"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="InStrat on Facebook" title="Facebook"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.4-1.4h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4V13h2.4v7z" fill="currentColor"/></svg></a></div></div>
   </div>
 </footer>
-<script src="../assets/js/gsap.min.js"></script><script src="../assets/js/ScrollTrigger.min.js"></script><script src="../assets/js/SplitText.min.js"></script><script src="../assets/js/lenis.min.js"></script><script src="../assets/js/kit.js"></script><script src="../assets/js/map-views.js"></script><script src="../assets/js/d2.js"></script>
+<script src="../assets/js/gsap.min.js"></script><script src="../assets/js/ScrollTrigger.min.js"></script><script src="../assets/js/SplitText.min.js"></script><script src="../assets/js/lenis.min.js"></script><script src="../assets/js/kit.js"></script><script src="../assets/js/map-world.js"></script><script src="../assets/js/d2.js"></script>
 </body>
 </html>

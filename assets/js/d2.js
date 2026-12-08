@@ -8,6 +8,19 @@
   K.ready(function () {
     K.slideshow($('[data-hero]'), { duration: 8000 });
 
+    /* Mega menu: hovering a platform shows its summary */
+    var mega = $('[data-mega]');
+    if (mega) {
+      var mis = $$('[data-mi]', mega), mps = $$('[data-mp]', mega);
+      var prev = function (n) {
+        if (!mps.some(function (m) { return m.getAttribute('data-mp') === n; })) return;
+        mis.forEach(function (m) { m.classList.toggle('is-on', m.getAttribute('data-mi') === n); });
+        mps.forEach(function (m) { m.hidden = m.getAttribute('data-mp') !== n; });
+      };
+      mis.forEach(function (m) { ['mouseenter', 'focus'].forEach(function (ev) { m.addEventListener(ev, function () { prev(m.getAttribute('data-mi')); }); }); });
+      prev('CommTB');
+    }
+
     /* Figures come into focus as they pass the middle of the screen */
     var stats = $$('[data-stat]');
     if (stats.length && motion) {
@@ -41,48 +54,129 @@
 
     /* Logo grid tabs: tiles settle in one by one */
     var lg = $('[data-logo-grid]');
-    if (lg) K.tabs(lg, function (k) {
-      var p = $('[data-panel="' + k + '"]', lg);
-      if (p && motion) gsap.fromTo(p.querySelectorAll('li'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.025, ease: 'expo.out' });
-    });
-
-    /* Map explorer: one country at a time, drawn from precomputed outlines */
-    var map = $('[data-map]');
-    if (map && window.MAP_VIEWS) {
-      var places = JSON.parse($('[data-places]', map).textContent), holder = $('[data-map-svgs]', map), count = $('[data-map-count]', map);
-      var svgs = {}, cur = 0;
-      places.forEach(function (p) {
-        var v = window.MAP_VIEWS[p.id]; if (!v) return;
-        var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 ' + v.w + ' ' + v.h); s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-        var o = document.createElementNS(NS, 'path'); o.setAttribute('d', v.others); o.setAttribute('class', 'm-o'); s.appendChild(o);
-        var f = document.createElementNS(NS, 'path'); f.setAttribute('d', v.focus); f.setAttribute('class', 'm-f'); s.appendChild(f);
-        v.labels.forEach(function (l) { var t = document.createElementNS(NS, 'text'); t.setAttribute('x', l.xy[0]); t.setAttribute('y', l.xy[1]); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'm-l' + (l.sea ? ' sea' : '')); t.textContent = l.n; s.appendChild(t); });
-        v.pins.forEach(function (pn) {
-          var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'm-p');
-          var c1 = document.createElementNS(NS, 'circle'); c1.setAttribute('cx', pn.xy[0]); c1.setAttribute('cy', pn.xy[1]); c1.setAttribute('r', 16);
-          var c2 = document.createElementNS(NS, 'circle'); c2.setAttribute('cx', pn.xy[0]); c2.setAttribute('cy', pn.xy[1]); c2.setAttribute('r', 7);
-          var t = document.createElementNS(NS, 'text'); t.setAttribute('x', pn.xy[0] + 14); t.setAttribute('y', pn.xy[1] + 30); t.setAttribute('class', 'm-pl'); t.textContent = pn.n;
-          g.appendChild(c1); g.appendChild(c2); g.appendChild(t); s.appendChild(g);
-        });
-        holder.appendChild(s); svgs[p.id] = s;
+    if (lg) {
+      var lgSel = K.tabs(lg, function (k) {
+        var p = $('[data-panel="' + k + '"]', lg);
+        if (p && motion) gsap.fromTo(p.querySelectorAll('li'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.025, ease: 'expo.out' });
       });
-      var chipsM = $$('[data-map-pick]', map), cards = $$('[data-map-card]', map);
-      var show = function (k) {
-        cur = (k + places.length) % places.length; var id = places[cur].id;
-        Object.keys(svgs).forEach(function (x) { svgs[x].classList.toggle('is-on', x === id); });
-        cards.forEach(function (c) { c.hidden = c.getAttribute('data-map-card') !== id; });
-        chipsM.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-map-pick') === id)); });
-        count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(places.length).padStart(2, '0');
-        if (motion) {
-          var card = $('[data-map-card="' + id + '"]', map);
-          gsap.fromTo(card.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'expo.out' });
-          var pins = svgs[id].querySelectorAll('.m-p');
-          gsap.fromTo(pins, { scale: 0, transformOrigin: 'center' }, { scale: 1, duration: 0.8, delay: 0.3, stagger: 0.1, ease: 'back.out(2)' });
-        }
+      /* The groups take turns on their own, so nobody has to click to see the other logos */
+      var lgTabs = $$('[data-tab]', lg);
+      var lgTour = K.autoTour(lg, function () {
+        var k = lgTabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        lgSel(lgTabs[(k + 1) % lgTabs.length].getAttribute('data-tab'));
+      }, { every: 7000, holds: [$('.logos__grid', lg)] });
+      lgTabs.forEach(function (t) { t.addEventListener('click', function () { lgTour.touch(); }); });
+    }
+
+    /* Map explorer: one continuous world map that glides between countries, like a web map.
+       Leaving: highlight, pins, labels and the connector fade. Flying: pan and zoom along a smooth path
+       (zooming out a little for long jumps). Landing: detailed outlines fade in, the country turns green,
+       pins drop and the connector draws to the card. */
+    var map = $('[data-map]');
+    if (map && window.MAP_WORLD) {
+      var MW = window.MAP_WORLD, places = JSON.parse($('[data-places]', map).textContent);
+      var stage = $('.map__stage', map), holder = $('[data-map-svgs]', map), count = $('[data-map-count]', map);
+      var card = $('.mcard', map), cards = $$('[data-map-card]', map), chipsM = $$('[data-map-pick]', map);
+      var mk = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      var svg = mk('svg', { class: 'wmap', preserveAspectRatio: 'none' }, holder);
+      var gWorld = mk('path', { d: MW.world, class: 'w110' }, svg);
+      var layers = {};
+      places.forEach(function (p) {
+        var v = MW.places[p.id]; if (!v) return;
+        var g = mk('g', { class: 'wdet' }, svg);
+        mk('path', { d: v.detail, class: 'm-o' }, g);
+        var f = mk('path', { d: v.focus, class: 'm-f' }, g);
+        layers[p.id] = { g: g, f: f, v: v };
+      });
+      var ov = document.createElement('div'); ov.className = 'map__ov'; holder.appendChild(ov);
+      var wire = mk('svg', { class: 'map__wire' }, holder);
+      var wl = mk('path', { d: '', fill: 'none' }, wire);
+      var wd = mk('circle', { r: 4, cx: -10, cy: -10 }, wire);
+      var cur = -1, view = null, flying = null;
+      var anchorX = function () { return window.innerWidth <= 1020 ? 0.5 : Math.max(0.3, ((stage.clientWidth - card.offsetWidth - 48) / 2) / stage.clientWidth); };
+      var aspect = function () { return holder.clientWidth / Math.max(1, holder.clientHeight); };
+      var target = function (id) { var v = MW.places[id], a = aspect(); return [v.ux, v.uy, Math.max(v.w, v.h * a)]; };
+      var apply = function (p) {
+        view = p; var a = aspect(), W = p[2], H = W / a, fx = anchorX();
+        svg.setAttribute('viewBox', (p[0] - fx * W).toFixed(3) + ' ' + (p[1] - 0.5 * H).toFixed(3) + ' ' + W.toFixed(3) + ' ' + H.toFixed(3));
       };
-      chipsM.forEach(function (c) { c.addEventListener('click', function () { show(places.findIndex(function (p) { return p.id === c.getAttribute('data-map-pick'); })); }); });
-      $$('[data-map-step]', map).forEach(function (b) { b.addEventListener('click', function () { show(cur + parseInt(b.getAttribute('data-map-step'), 10)); }); });
-      show(places.findIndex(function (p) { return p.id === 'united-kingdom'; }));
+      var toScreen = function (xy) { var a = aspect(), W = view[2], H = W / a, fx = anchorX(), s = holder.clientWidth / W;
+        return [(xy[0] - (view[0] - fx * W)) * s, (xy[1] - (view[1] - 0.5 * H)) * s]; };
+      /* van Wijk and Nuij's smooth zoom-and-pan path (the method web maps use for "fly to") */
+      var zoomPath = function (p0, p1) {
+        var rho = 1.42, rho2 = rho * rho, rho4 = rho2 * rho2, ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2];
+        var dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy, S, fn;
+        var cosh = function (x) { return ((x = Math.exp(x)) + 1 / x) / 2; }, sinh = function (x) { return ((x = Math.exp(x)) - 1 / x) / 2; }, tanh = function (x) { return ((x = Math.exp(2 * x)) - 1) / (x + 1); };
+        if (d2 < 1e-12) { S = Math.log(w1 / w0) / rho; fn = function (t) { return [ux0 + t * dx, uy0 + t * dy, w0 * Math.exp(rho * t * S)]; }; }
+        else {
+          var d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + rho4 * d2) / (2 * w0 * rho2 * d1), b1 = (w1 * w1 - w0 * w0 - rho4 * d2) / (2 * w1 * rho2 * d1);
+          var r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1); S = (r1 - r0) / rho;
+          fn = function (t) { var s = t * S, c0 = cosh(r0), u = w0 / (rho2 * d1) * (c0 * tanh(rho * s + r0) - sinh(r0)); return [ux0 + u * dx, uy0 + u * dy, w0 * c0 / cosh(rho * s + r0)]; };
+        }
+        fn.duration = Math.min(2600, Math.max(1100, Math.abs(S) * 520));
+        return fn;
+      };
+      var drawOverlay = function (id, animate) {
+        ov.innerHTML = '';
+        var v = MW.places[id];
+        var cardL = window.innerWidth > 1020 ? card.getBoundingClientRect().left - holder.getBoundingClientRect().left : holder.clientWidth;
+        v.labels.forEach(function (l) { var p = toScreen(l.xy); if (p[0] < 70 || p[0] > cardL - 70 || p[1] < 24 || p[1] > holder.clientHeight - 24) return; var e = document.createElement('span'); e.className = 'mlab' + (l.sea ? ' sea' : ''); e.textContent = l.n; e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; ov.appendChild(e); });
+        v.pins.forEach(function (pn, k) { var p = toScreen(pn.xy); var e = document.createElement('span'); e.className = 'mpin' + (k === 0 ? ' mpin--main' : ''); e.innerHTML = '<i></i><b>' + pn.n + '</b>'; e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; ov.appendChild(e); });
+        // connector: from the first pin to the card's edge
+        var showWire = window.innerWidth > 1020;
+        if (showWire) {
+          var p0 = toScreen(v.pins[0].xy), hb = holder.getBoundingClientRect(), kb = card.getBoundingClientRect();
+          var x1 = kb.left - hb.left, y1 = Math.min(Math.max(p0[1], kb.top - hb.top + 40), kb.bottom - hb.top - 40);
+          var mid = x1 - 36;
+          wl.setAttribute('d', 'M' + (p0[0] + 9).toFixed(1) + ' ' + p0[1].toFixed(1) + ' H' + mid.toFixed(1) + ' V' + y1.toFixed(1) + ' H' + x1.toFixed(1));
+          wd.setAttribute('cx', x1); wd.setAttribute('cy', y1);
+        }
+        wire.style.display = showWire ? '' : 'none';
+        var pins = $$('.mpin', ov), labs = $$('.mlab', ov);
+        if (animate && motion) {
+          var L = wl.getTotalLength ? wl.getTotalLength() : 0;
+          gsap.fromTo(pins, { scale: 0 }, { scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(2.2)' });
+          gsap.fromTo(labs, { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.15 });
+          if (showWire) { wl.style.strokeDasharray = L; gsap.fromTo(wl, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.8, delay: 0.35, ease: 'power2.inOut' }); gsap.fromTo(wd, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 1.05 }); }
+          else { wd.style.opacity = 0; }
+        } else { wl.style.strokeDasharray = ''; wl.style.strokeDashoffset = ''; wd.style.opacity = 1; }
+      };
+      var land = function (id, animate) {
+        Object.keys(layers).forEach(function (x) { layers[x].g.classList.toggle('is-on', x === id); layers[x].f.classList.toggle('is-lit', false); });
+        holder.classList.add('is-landed');
+        setTimeout(function () { layers[id].f.classList.add('is-lit'); }, animate && motion ? 120 : 0);
+        drawOverlay(id, animate);
+      };
+      var leave = function () {
+        holder.classList.remove('is-landed');
+        Object.keys(layers).forEach(function (x) { layers[x].f.classList.remove('is-lit'); });
+        if (motion) { gsap.to($$('.mpin,.mlab', ov), { opacity: 0, duration: 0.25 }); gsap.to([wl, wd], { opacity: 0, duration: 0.25, onComplete: function () { wl.setAttribute('d', ''); wd.setAttribute('cx', -10); wl.style.opacity = ''; } }); }
+        else { ov.innerHTML = ''; wl.setAttribute('d', ''); }
+      };
+      var showCard = function (id) {
+        cards.forEach(function (c) { c.hidden = c.getAttribute('data-map-card') !== id; });
+        if (motion) gsap.fromTo($('[data-map-card="' + id + '"]', map).children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'expo.out' });
+      };
+      var show = function (k, instant) {
+        k = (k + places.length) % places.length; if (k === cur && !instant) return;
+        cur = k; var id = places[k].id;
+        chipsM.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-map-pick') === id)); });
+        count.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(places.length).padStart(2, '0');
+        if (flying) { flying.kill(); flying = null; }
+        if (instant || !motion || !view) { apply(target(id)); land(id, false); showCard(id); return; }
+        leave();
+        var path = zoomPath(view.slice(), target(id)), o = { t: 0 };
+        flying = gsap.to(o, { t: 1, duration: path.duration / 1000, delay: 0.3, ease: 'power1.inOut',
+          onUpdate: function () { apply(path(o.t)); },
+          onComplete: function () { flying = null; apply(target(id)); land(id, true); showCard(id); } });
+      };
+      /* The map tours the places on its own, every 7 seconds, while the section is on screen */
+      var mapTour = K.autoTour(map, function () { if (!flying) show(cur + 1); }, { every: 7000, holds: [card, $('.map__nav', map)].concat(chipsM) });
+      chipsM.forEach(function (c) { c.addEventListener('click', function () { show(places.findIndex(function (p) { return p.id === c.getAttribute('data-map-pick'); })); mapTour.touch(); }); });
+      $$('[data-map-step]', map).forEach(function (b) { b.addEventListener('click', function () { show(cur + parseInt(b.getAttribute('data-map-step'), 10)); mapTour.touch(); }); });
+      var start = places.findIndex(function (p) { return p.id === 'united-kingdom'; });
+      show(start, true);
+      var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!flying) { apply(target(places[cur].id)); drawOverlay(places[cur].id, false); } }, 150); });
     }
 
     /* Collage: photos drift at different depths */
@@ -136,5 +230,6 @@
     });
   });
 })();
-/* Design system: a small map sample */
-(function(){var K=window.InKit;K.ready(function(){var m=document.querySelector('[data-map-mini]');if(!m||!window.MAP_VIEWS)return;var v=window.MAP_VIEWS['belgium'];m.innerHTML='<svg viewBox="0 0 '+v.w+' '+v.h+'" preserveAspectRatio="xMidYMid slice"><path class="m-o" d="'+v.others+'" fill="#D5D9CF" stroke="#E8EBE3"/><path d="'+v.focus+'" fill="#9CAD3A" stroke="#E8EBE3"/>'+v.pins.map(function(p){return '<circle cx="'+p.xy[0]+'" cy="'+p.xy[1]+'" r="16" fill="rgba(57,73,41,.18)"/><circle cx="'+p.xy[0]+'" cy="'+p.xy[1]+'" r="7" fill="#394929" stroke="#fff" stroke-width="2.5"/><text x="'+(p.xy[0]+14)+'" y="'+(p.xy[1]+30)+'" style="font:500 15px Satoshi,sans-serif">'+p.n+'</text>';}).join('')+v.labels.map(function(l){return '<text x="'+l.xy[0]+'" y="'+l.xy[1]+'" text-anchor="middle" style="font:500 11px Rethink Sans,sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:#8C9185">'+l.n.toUpperCase()+'</text>';}).join('')+'</svg>';});})();
+/* Design system: a small map sample, cut from the same world map */
+(function(){var K=window.InKit;K.ready(function(){var m=document.querySelector('[data-map-mini]');if(!m||!window.MAP_WORLD)return;var v=window.MAP_WORLD.places['belgium'];var a=m.clientWidth/m.clientHeight,W=Math.max(v.w,v.h*a)*1.1,H=W/a;
+m.innerHTML='<svg class="wmap" viewBox="'+(v.ux-0.5*W)+' '+(v.uy-0.5*H)+' '+W+' '+H+'" preserveAspectRatio="none"><g class="wdet is-on"><path class="m-o" d="'+v.detail+'"/><path class="m-f is-lit" d="'+v.focus+'"/></g></svg>';});})();

@@ -2,7 +2,8 @@
    Everything is visible and usable without JavaScript and with reduced motion. */
 (function () {
   var doc = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var edit = !!(window.InEdit && window.InEdit.editing);
+  var reduce = edit || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   var motion = hasGsap && !reduce;
   var K = (window.InKit = window.InKit || {});
@@ -43,14 +44,16 @@
   /* ---------- Header state ---------- */
   var header = document.querySelector('[data-header]');
   if (header) {
-    var lastY = 0;
+    var lastY = 0, hero = document.querySelector('[data-hero]');
     var onScroll = function () {
       var y = window.scrollY;
       header.classList.toggle('is-scrolled', y > 40);
+      // past the hero photo: lets a header that sits over a photo change its look once the photo has gone
+      header.classList.toggle('is-past', hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 2 : y > 40);
       if (header.hasAttribute('data-hide-on-scroll')) header.classList.toggle('is-hidden', y > 400 && y > lastY && !header.classList.contains('menu-open'));
       lastY = y;
     };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
   }
 
   /* ---------- Menus (dropdown + overlay) ---------- */
@@ -83,7 +86,7 @@
     var a = e.target.closest('[data-soon]'); if (!a) return;
     e.preventDefault();
     var n = a.getAttribute('data-soon');
-    toast.innerHTML = '<span><b>Prototype note.</b> The ' + n + ' page is designed in the next round, once a direction is chosen.</span>';
+    toast.innerHTML = '<span><b>Prototype note.</b> The ' + n + ' page is designed once a direction is chosen.</span>';
     toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
   });
   document.addEventListener('submit', function (e) {
@@ -99,7 +102,7 @@
     // Headings: lines rise from a mask
     if (window.SplitText) {
       root.querySelectorAll('[data-split]').forEach(function (h) {
-        SplitText.create(h, {
+        h._split = SplitText.create(h, {
           type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true,
           onSplit: function (self) {
             return gsap.from(self.lines, { yPercent: 112, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
@@ -176,7 +179,7 @@
       var io = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return; io.disconnect();
         var t0 = performance.now(), d = 1700;
-        (function f(t) { var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = p < 1 ? fmt(to * e) + (el.getAttribute('data-suffix') || '') : final; if (p < 1) requestAnimationFrame(f); })(t0);
+        (function f(t) { var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = p < 1 ? fmt(to * e) + (el.getAttribute('data-suffix') || '') : (el.getAttribute('data-final') || final); if (p < 1) requestAnimationFrame(f); })(t0);
       }, { threshold: 0.6 });
       io.observe(el);
     });
@@ -211,6 +214,33 @@
       b.style.setProperty('--h', '0%');
       ScrollTrigger.create({ trigger: b, start: 'top 85%', once: true, onEnter: function () { gsap.to(b, { '--h': h, duration: 1.4, ease: 'expo.out' }); } });
     });
+  };
+
+  /* ---------- Auto tour: moves a selection on by itself while its section is on screen.
+     Waits while the pointer rests on one of the given controls, and for a while after someone picks by hand. ---------- */
+  K.autoTour = function (section, step, opts) {
+    opts = opts || {};
+    var api = { touch: function () {} };
+    if (reduce || !section) return api;
+    var every = opts.every || 7000, rest = opts.rest || 16000, holds = (opts.holds || []).filter(Boolean);
+    var visible = false, until = 0, t = null;
+    var arm = function (ms) { clearTimeout(t); t = setTimeout(tick, ms); };
+    var held = function () { return holds.some(function (el) { return el.matches(':hover'); }); };
+    function tick() {
+      var wait = until - Date.now();
+      if (wait > 0) { arm(wait); return; }
+      if (visible && !document.hidden && !held()) step();
+      arm(every);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var was = visible; visible = es[0].isIntersecting;
+        if (visible && !was) arm(every);
+      }, { threshold: 0.35 }).observe(section);
+    } else visible = true;
+    api.touch = function () { until = Date.now() + rest; arm(rest); };
+    arm(every);
+    return api;
   };
 
   K.ready = function (fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); };

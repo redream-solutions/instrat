@@ -140,7 +140,7 @@
     <div class="ds-row"><a class="btn btn--orange" href="#controls">Talk to InStrat</a><a class="btn btn--forest" href="#controls">How we work <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--green" href="#controls">Read the case study <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--line" href="#controls">See the work <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--forest btn--sm" href="#controls">View <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lnk" href="#controls">Read the story <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div class="ds-row ds-row--dark"><a class="btn btn--orange" href="#controls">Talk to InStrat</a><a class="btn btn--ghost-w" href="#controls">See our work</a><a class="btn btn--green" href="#controls">Sign up</a></div>
     <div class="ds-row"><button class="chip" type="button" aria-pressed="true">United Kingdom</button><button class="chip" type="button">Nigeria</button><button class="chip" type="button">Ghana</button><span class="label" style="margin:0 0 0 24px">Label style</span><span class="tag">Tag · CommTB and EWS</span></div>
-    <p class="ds-p ds-p--s">One button shape everywhere: the leaf. Orange is only for “Talk to InStrat”. Forest Green is the standard button, InStrat Green the button on dark fields.</p>
+    <p class="ds-p ds-p--s">One button shape everywhere: the leaf. Orange is only for “Talk to InStrat”. Forest Green is the standard button, InStrat Green the button on dark fields. Over a hero photo the header sits on a dark see-through bar (44% near-black with a blur) so it reads on any picture; once the photo has scrolled away it turns to frosted cream glass (72% cream with a blur). On pages that open on cream it has no background at the top and turns to the same glass once the page scrolls.</p>
   </div>
 </section>
 <section class="ds-sec" id="components">
@@ -190,9 +190,11 @@
       <tr><td>Blocks rise and fade in</td><td>Text, cards</td><td>0.9s, 80ms stagger, 28px</td></tr>
       <tr><td>Photo shutter opens upwards</td><td>Large photos</td><td>1.3s, expo out</td></tr>
       <tr><td>Leaf and circle drift apart on scroll</td><td>Data privacy, Vision and mission</td><td>Tied to scroll</td></tr>
-      <tr><td>Logo highlight moves along the arc</td><td>Who we work with</td><td>One logo every 3.2s, holds on hover</td></tr>
-      <tr><td>Globe turns to the chosen country; a line joins it to the card</td><td>Global Collaborations and Projects</td><td>Eased, about 1s</td></tr>
-      <tr><td>Years move along the growth arc</td><td>About, Our story</td><td>Pinned, tied to scroll</td></tr>
+      <tr><td>Logo highlight moves along the arc through every logo in a group, then moves on to the next group</td><td>Who we work with</td><td>One logo every 3s, holds on hover</td></tr>
+      <tr><td>Globe tours the places on its own and turns to each one; a line joins it to the card</td><td>Global Collaborations and Projects</td><td>A new place every 7s while on screen; pauses on hover and for 16s after a click; turn eased, about 1s</td></tr>
+      <tr><td>Years move along the growth arc, with a progress line from 2014 to today</td><td>About, Our story</td><td>Held while about 1.4 screens are scrolled; the section always fits the screen</td></tr>
+      <tr><td>Steps change beside the photo</td><td>About, How we work</td><td>Held while about 1.1 screens are scrolled</td></tr>
+      <tr><td>Header: dark see-through over a hero photo, frosted cream glass once past it (transparent at the top of cream pages)</td><td>All pages</td><td>0.4s, shrinks from 84px to 72px</td></tr>
       <tr><td>Buttons swap their leaf corners</td><td>All buttons</td><td>0.45s</td></tr>
     </tbody></table>
   </div>
