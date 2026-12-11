@@ -689,3 +689,72 @@ html.menu-lock{overflow:hidden}
   .d2 .mpin b{font-size:13px}
 }
 @media (max-width:760px){.d2 .mlab{display:none}}
+
+/* ===== Mood board pass (Dec 2026): split button, CTA cut as one big split button, map timer, pin pulse, stats progress ===== */
+@font-face{font-family:"DM Mono";src:url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("../fonts/dm-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+.d2{--f-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+/* Split button: label block with a slanted tail, a 4px slanted gap, then the arrow chip */
+.d2 .btn.sb{--h:46px;--cut:12px;--rad:10px;display:inline-flex;align-items:stretch;height:var(--h);padding:0;gap:0;border:0;border-radius:0;background:none;box-shadow:none;font:500 12.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;vertical-align:middle}
+.d2 .sb-main{display:inline-flex;align-items:center;gap:10px;padding:0 calc(14px + var(--cut)) 0 20px;border-radius:var(--rad) 0 0 var(--rad);background:var(--sb-m);color:var(--sb-mt);clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .3s,color .3s}
+.d2 .sb-l{display:block;padding-top:1px}
+.d2 .sb-chip{display:grid;place-items:center;width:calc(var(--h) + var(--cut) - 4px);margin-left:calc(4px - var(--cut));padding-left:calc(var(--cut) / 2);border-radius:0 var(--rad) var(--rad) 0;background:var(--sb-c);color:var(--sb-ct);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%);transition:transform .45s var(--ease-out),background-color .3s}
+.d2 .btn.sb .ic{width:17px;height:17px}
+.d2 .btn.sb:hover .ic{transform:none}
+.d2 .btn.sb:hover .sb-chip{transform:translateX(3px)}
+.d2 .btn.sb:focus-visible{outline:2px solid var(--instrat-orange);outline-offset:4px;border-radius:var(--rad)}
+.d2 .sb-dark{--sb-m:#26301F;--sb-mt:#fff;--sb-c:#D9E8A6;--sb-ct:#26301F}
+.d2 .sb-dark:hover{--sb-m:#394929}
+.d2 .sb-light{--sb-m:#fff;--sb-mt:#26301F;--sb-c:#D9E8A6;--sb-ct:#26301F}
+.d2 .sb-light:hover{--sb-m:#F1EFE3}
+.d2 .sb-orange{--sb-m:#D54A27;--sb-mt:#fff;--sb-c:#F7D3C5;--sb-ct:#B53A1B}
+.d2 .sb-orange:hover{--sb-m:#BF3F1F}
+.d2 .sb-stroke{--sb-m:rgba(255,255,255,.16);--sb-mt:#fff;--sb-c:#fff;--sb-ct:#26301F}
+.d2 .sb-stroke .sb-main{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.d2 .sb-stroke:hover{--sb-m:rgba(255,255,255,.26)}
+.d2 .sb-soft{--sb-m:#E3E6D8;--sb-mt:#26301F;--sb-c:#26301F;--sb-ct:#D9E8A6}
+.d2 .sb-soft:hover{--sb-m:#D6DAC6}
+@media (max-width:760px){ .d2 .btn.sb{--h:44px;font-size:12px} .d2 .sb-main{padding-left:16px} }
+
+/* Closing call to action cut like one big split button: green label panel, slanted seam, photo as the arrow tab */
+@media (min-width:761px){
+  .d2 .cta__grid{--seam:72px;gap:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .d2 .cta__panel{border-radius:22px 0 0 22px;clip-path:polygon(0 0,100% 0,calc(100% - var(--seam)) 100%,0 100%);padding-right:calc(clamp(36px,5vw,72px) + var(--seam))}
+  .d2 .cta__img{margin-left:calc(14px - var(--seam));border-radius:0 140px 22px 0;min-height:460px}
+  .d2 .cta__img img{clip-path:polygon(var(--seam) 0,100% 0,100% 100%,0 100%)}
+}
+@media (max-width:760px){
+  .d2 .cta__grid{gap:0}
+  .d2 .cta__panel{border-radius:18px 18px 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),0 100%);padding-bottom:72px}
+  .d2 .cta__img{margin-top:-18px;border-radius:0 0 18px 90px}
+  .d2 .cta__img img{clip-path:polygon(0 30px,100% 0,100% 100%,0 100%)}
+}
+
+/* Map: pin halo pulses; a thin khaki timer shows when the tour moves on */
+.d2 .mpin i::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--instrat-green);animation:pinpulse 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes pinpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.d2 .map__timer{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(57,73,41,.12);z-index:3;pointer-events:none}
+.d2 .map__timer i{display:block;height:100%;background:var(--instrat-green);transform-origin:left;transform:scaleX(0)}
+.d2 .map__timer.is-run i{animation:barfill var(--t,7000ms) linear forwards}
+
+/* Impact: a khaki progress bar under the sticky heading follows the figures */
+.d2 .stats__bar{margin-top:32px;height:3px;max-width:320px;background:var(--line);border-radius:2px;overflow:hidden}
+.d2 .stats__bar i{display:block;height:100%;background:var(--instrat-green);transform-origin:left;transform:scaleX(var(--p,0))}
+@media (max-width:1020px){ .d2 .stats__bar{display:none} }
+@media (prefers-reduced-motion:reduce){ .d2 .mpin i::before{animation:none;opacity:0} .d2 .map__timer{display:none} .d2 .btn.sb .sb-chip{transition:none} }
+
+/* Partners at a glance (mood board): three logo tickers per group, top and bottom run left, middle runs right */
+.d2 .logos__grid.is-ticker{display:flex;flex-direction:column;gap:12px;margin:0 calc(var(--gutter,24px) * -1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.d2 .logos__grid.is-ticker>li.lt-row{display:flex;justify-content:flex-start;place-items:normal;height:auto;border:0;border-radius:0;padding:0;background:none;overflow:hidden;overflow:clip}
+.d2 .logos__grid.is-ticker>li.lt-row:hover{border:0}
+.d2 .lt-move{display:flex;width:max-content;flex:none}
+.d2 .lt-set{display:flex;gap:12px;padding-right:12px;margin:0;list-style:none}
+.d2 .logos__grid.is-ticker .lt-set>li{flex:none;width:168px;height:92px;border-radius:4px;padding:12px}
+.d2 .logos__grid.is-ticker .lt-set img{max-height:52px}
+.d2 .lt-row.is-run .lt-move{animation:ltLeft var(--dur,40s) linear infinite}
+.d2 .lt-row--right.is-run .lt-move{animation-name:ltRight}
+.d2 .lt-row:hover .lt-move{animation-play-state:paused}
+@keyframes ltLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ltRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:760px){ .d2 .logos__grid.is-ticker .lt-set>li{width:128px;height:72px;padding:10px} .d2 .logos__grid.is-ticker .lt-set img{max-height:40px} .d2 .logos__grid.is-ticker .lt-set span{display:none} }
+@media (prefers-reduced-motion:reduce){ .d2 .logos__grid.is-ticker{-webkit-mask-image:none;mask-image:none;margin:0} .d2 .lt-move,.d2 .lt-set{flex-wrap:wrap;width:auto;justify-content:center} }

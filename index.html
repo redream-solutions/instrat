@@ -1,75 +1,292 @@
-<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InStrat website · High-fidelity prototype</title>
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/css/base.css">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>InStrat Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-body{background:#fff;color:#1D1A1A}
-.ix{max-width:1320px;margin:0 auto;padding:40px clamp(20px,4vw,56px) 56px}
-.ix-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:28px;border-bottom:1px solid #E5E4E4}
-.ix-top img{width:150px;height:auto}
-.ix-top p{font-size:14px;color:#61645C}
-.ix h1{font:500 clamp(40px,5.4vw,76px)/1 var(--f-display);letter-spacing:-.04em;margin:56px 0 18px;max-width:18ch}
-.ix-lead{font-size:18px;color:#55554E;max-width:66ch}
-.ix-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
-.ix-card{border-radius:20px;overflow:hidden;background:#F1EFE3;display:flex;flex-direction:column}
-.ix-card--2{background:#E8EBE3}
-.ix-prev{display:block;aspect-ratio:16/10;overflow:hidden}
-.ix-prev img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-.ix-prev:hover img{transform:scale(1.03)}
-.ix-body{padding:28px 30px 32px}
-.ix-k{font:600 12.5px/1.3 var(--f-text);letter-spacing:.13em;text-transform:uppercase;color:#394929}
-.ix-body h2{font:500 clamp(28px,2.8vw,40px)/1.05 var(--f-display);letter-spacing:-.03em;margin:10px 0 12px}
-.ix-body>p{font-size:15.5px;color:#55554E;max-width:56ch}
-.ix-kw{display:flex;flex-wrap:wrap;margin:16px 0 22px}
-.ix-kw li{font:500 15px/1.3 var(--f-display);color:#394929}
-.ix-kw li+li::before{content:"·";margin:0 10px;color:#8A8A80}
-.ix-links{display:flex;flex-wrap:wrap;gap:8px}
-.ix-links a{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;background:#fff;text-decoration:none;font-weight:600;font-size:15px;color:#1D1A1A;transition:background .2s,color .2s}
-.ix-links a:first-child{background:#394929;color:#fff}
-.ix-links a:hover{background:#1D1A1A;color:#fff}
-.ix-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid #E5E4E4}
-.ix-notes h3{font:500 19px/1.2 var(--f-display);margin-bottom:8px}
-.ix-notes p{font-size:15px;color:#55554E}
-.ix-foot{margin-top:48px;font-size:13.5px;color:#8A8A80}
-@media(max-width:860px){.ix-grid,.ix-notes{grid-template-columns:1fr}.ix-top{flex-direction:column;align-items:flex-start}}
+/* VOICE work tool chrome around a client prototype; the prototype is the page
+   IDEA a studio review frame: the site fills the screen, a small dock holds the controls
+   PICTURE the live prototype itself, full-bleed, or in a phone frame
+   COLOUR graphite dock, white text, edit blue #2563eb, changed orange #ea580c
+   TYPE Rethink Sans (InStrat's text face) for the dock
+   LAYOUT laptop: full-screen frame + dock bottom-left; phone: frame + full-width dock */
+@font-face{font-family:"Rethink Sans";src:url("assets/fonts/rethink-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Rethink Sans";src:url("assets/fonts/rethink-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#e7e6e1,#0e0f11);--dock:light-dark(#17191e,#202329);--dock2:light-dark(#252830,#2c3038);--line:light-dark(#343844,#3a3f4a);--on:#fff;--mute:#a9adb7;--edit:#2563eb;--chg:#ea580c;--ok:#4ade80}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);overflow:hidden;font:500 14px/1.35 "Rethink Sans",system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+#pf{display:block;width:100%;height:100%;border:0;background:#fff}
+body.is-phone #pf{width:390px;height:min(844px,calc(100% - 120px));border-radius:30px;box-shadow:0 0 0 10px #111,0 30px 60px -20px rgba(0,0,0,.45);transform:translateY(-34px)}
+.dock{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100% - 32px);background:var(--dock);color:var(--on);border-radius:14px;box-shadow:0 12px 32px -10px rgba(0,0,0,.5);border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:6px;padding:6px}
+.brand{display:flex;align-items:center;gap:8px;padding:0 8px 0 6px;font-weight:600;white-space:nowrap}
+.brand i{width:9px;height:9px;border-radius:50%;background:#7aa23a;box-shadow:0 0 0 3px rgba(122,162,58,.25)}
+.sel{position:relative}
+select{appearance:none;font:inherit;color:var(--on);background:var(--dock2);border:1px solid var(--line);border-radius:9px;height:36px;padding:0 30px 0 11px;max-width:260px;cursor:pointer}
+.sel::after{content:"";position:absolute;right:12px;top:15px;width:6px;height:6px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+button{font:inherit;color:var(--on);background:transparent;border:1px solid transparent;border-radius:9px;height:36px;padding:0 11px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--dock2)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--edit);outline-offset:2px}
+button svg{width:17px;height:17px;flex:none}
+.seg{display:flex;background:var(--dock2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.seg button{height:30px;padding:0 8px;border-radius:7px}
+.seg button[aria-pressed=true]{background:#3b404c}
+#edit[aria-pressed=true]{background:var(--edit);border-color:var(--edit)}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--chg);font-size:12px;font-weight:600}
+.count[data-n="0"]{background:#3b404c}
+.hint{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:0 12px 9px;color:var(--mute);font-size:13px}
+.hint b{color:var(--on);font-weight:600}
+#status{white-space:nowrap}
+#status.ok{color:var(--ok)}#status.err{color:#fca5a5}
+.mini{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;padding:0;justify-content:center;background:var(--dock);border:1px solid var(--line);box-shadow:0 12px 32px -10px rgba(0,0,0,.5)}
+.panel{position:fixed;left:max(16px,env(safe-area-inset-left,0px));z-index:6;width:min(420px,calc(100% - 32px));max-height:min(62vh,560px);display:flex;flex-direction:column;background:var(--dock);color:var(--on);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.55)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:15px;font-weight:600}
+.list{overflow:auto;padding:6px 8px 10px;overscroll-behavior:contain}
+.item{padding:10px 8px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.where{font-size:12px;color:var(--mute);margin-bottom:4px}
+.now{font-weight:600;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.was{color:var(--mute);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.who{display:flex;align-items:center;gap:6px}
+.who img{width:18px;height:18px;border-radius:50%}
+.acts button{height:28px;padding:0 9px;font-size:13px;border-color:var(--line)}
+.acts button.sure{background:var(--chg);border-color:var(--chg)}
+.empty{padding:18px 10px;color:var(--mute);font-size:14px;line-height:1.5}
+@media(max-width:700px){
+  .dock{right:max(12px,env(safe-area-inset-right,0px));left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:none}
+  .brand span,#viewSeg,.lbl{display:none}
+  .row{flex-wrap:nowrap}.sel{flex:1}select{width:100%;max-width:none}
+  .panel{left:12px;width:calc(100% - 24px)}
+}
 </style>
-</head>
-<body>
-<div class="ix">
-  <div class="ix-top"><img src="assets/logos/instrat-colour.svg" alt="InStrat Global Health Solutions"><p>Website redesign · High-fidelity prototype · December 2026</p></div>
-  <h1>Two design directions, built with InStrat’s own words and photographs</h1>
-  <p class="ix-lead">Each direction is a clickable prototype of the Home page, the About page and the CommTB platform page, with a design system page that shows its colours, type and components. Once a direction is chosen, the rest of the site is designed in it.</p>
-  <div class="ix-grid">
-    <article class="ix-card ix-card--1">
-      <a class="ix-prev" href="direction-1/index.html"><img src="assets/img/preview-d1.webp" alt="Preview of the Patterns of Progress homepage"></a>
-      <div class="ix-body">
-        <p class="ix-k">Direction 1</p>
-        <h2>Patterns of Progress</h2>
-        <p>A visual language built around connection and continuous progress. Geometric forms, recurring patterns and interconnected shapes represent the different parts of a healthcare system working together. The identity feels expressive and recognisable while maintaining a sense of structure and professionalism.</p>
-        <ul class="ix-kw"><li>Pattern-driven</li><li>Dynamic</li><li>Structured</li><li>Bold</li></ul>
-        <div class="ix-links"><a href="direction-1/index.html">Home</a><a href="direction-1/about.html">About</a><a href="direction-1/commtb.html">CommTB page</a><a href="direction-1/design-system.html">Design system</a></div>
-      </div>
-    </article>
-    <article class="ix-card ix-card--2">
-      <a class="ix-prev" href="direction-2/index.html"><img src="assets/img/preview-d2.webp" alt="Preview of the Purposeful Simplicity homepage"></a>
-      <div class="ix-body">
-        <p class="ix-k">Direction 2</p>
-        <h2>Purposeful Simplicity</h2>
-        <p>A visual language with generous white space, confident typography and restrained use of colour allow the work and impact of InStrat to speak for themselves. Every element has a purpose, creating an experience that feels refined, credible and effortless to navigate.</p>
-        <ul class="ix-kw"><li>Minimal</li><li>Editorial</li><li>Refined</li><li>Confident</li></ul>
-        <div class="ix-links"><a href="direction-2/index.html">Home</a><a href="direction-2/about.html">About</a><a href="direction-2/commtb.html">CommTB page</a><a href="direction-2/design-system.html">Design system</a></div>
-      </div>
-    </article>
+
+<div class="stage"><iframe id="pf" title="InStrat website prototype"></iframe></div>
+
+<button class="mini" id="show" hidden aria-label="Show prototype tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+
+<div class="dock" id="dock" role="toolbar" aria-label="Prototype tools">
+  <div class="row">
+    <div class="brand"><i></i><span>InStrat v2.2</span></div>
+    <div class="sel"><select id="page" aria-label="Page">
+      <option value="start">Start page</option><option value="deck">Mood board (live)</option>
+      <optgroup label="Direction 1: Patterns of Progress">
+        <option value="d1-home">D1 Home</option><option value="d1-about">D1 About</option><option value="d1-commtb">D1 CommTB</option><option value="d1-ds">D1 Design system</option>
+      </optgroup>
+      <optgroup label="Direction 2: Purposeful Simplicity">
+        <option value="d2-home">D2 Home</option><option value="d2-about">D2 About</option><option value="d2-commtb">D2 CommTB</option><option value="d2-ds">D2 Design system</option>
+      </optgroup>
+    </select></div>
+    <div class="seg" id="viewSeg" role="group" aria-label="Screen size">
+      <button id="vDesk" aria-pressed="true" title="Desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">Desktop</span></button>
+      <button id="vPhone" aria-pressed="false" title="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="lbl">Phone</span></button>
+    </div>
+    <button id="edit" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lbl">Edit text</span></button>
+    <button id="chg" aria-expanded="false" hidden><span class="lbl">Changes</span><span class="count" id="n" data-n="0">0</span></button>
+    <button id="hide" aria-label="Hide prototype tools" title="Hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
-  <div class="ix-notes">
-    <div><h3>What to look at</h3><p>The overall feel, the shapes and colour balance, how each page reads from top to bottom, and the motion as you scroll.</p></div>
-    <div><h3>Content</h3><p>Copy from InStrat’s website copy and platform pages (December 2026). Photographs are InStrat’s own; partner logos come from InStrat’s partner list.</p></div>
-    <div><h3>Links</h3><p>Pages that are designed after a direction is chosen show a short note when clicked. Email and WhatsApp links open as normal.</p></div>
-  </div>
-  <p class="ix-foot">Prepared by Redream Solutions for InStrat Global Health Solutions.</p>
+  <div class="hint" id="hint" hidden><span><b>Editing.</b> Click any text in the page to change it. Enter saves, Esc cancels.</span><span id="status"></span></div>
 </div>
-</body>
-</html>
+
+<section class="panel" id="panel" hidden aria-label="Text changes">
+  <div class="ph"><h2 id="ptitle">Text changes</h2>
+    <div class="seg" role="group" aria-label="Which changes"><button id="fPage" aria-pressed="true">This page</button><button id="fAll" aria-pressed="false">All pages</button></div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<script>
+{
+const PAGES = {
+  'start': ['start.html', 'Start page'],
+  'deck': ['moodboard.html', 'Mood board (live)'],
+  'd1-home': ['direction-1/index.html', 'D1 Home'], 'd1-about': ['direction-1/about.html', 'D1 About'], 'd1-commtb': ['direction-1/commtb.html', 'D1 CommTB'], 'd1-ds': ['direction-1/design-system.html', 'D1 Design system'],
+  'd2-home': ['direction-2/index.html', 'D2 Home'], 'd2-about': ['direction-2/about.html', 'D2 About'], 'd2-commtb': ['direction-2/commtb.html', 'D2 CommTB'], 'd2-ds': ['direction-2/design-system.html', 'D2 Design system']
+};
+const $ = id => document.getElementById(id);
+const pf = $('pf'), dock = $('dock'), panel = $('panel'), list = $('list'), statusEl = $('status');
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+let db = null, user = null, myId = null, readOnly = false, frameOk = true;
+let docs = new Map(), curPage = 'start', pending = null, filterAll = false, statusTimer = null;
+
+const H = window.__INSTRAT = { editing: false, edits: {}, onEdit, onRevert, notice };
+
+function frameWin() { try { const w = pf.contentWindow; void w.document; return w; } catch (e) { return null; } }
+function go(id, focus) {
+  if (!PAGES[id]) id = 'start';
+  pending = focus || null;
+  pf.src = new URL(PAGES[id][0], location.href).href;
+}
+function setStatus(t, cls) {
+  statusEl.textContent = t; statusEl.className = cls || '';
+  clearTimeout(statusTimer); if (cls === 'ok') statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 2400);
+}
+function notice(t) { $('hint').hidden = false; setStatus(t, 'err'); }
+
+/* ---------- frame ---------- */
+pf.addEventListener('load', () => {
+  const w = frameWin();
+  if (!w) { frameOk = false; $('edit').hidden = true; return; }
+  curPage = w.document.documentElement.getAttribute('data-page') || 'start';
+  $('page').value = curPage; store.set('instrat.page', curPage);
+  if (pending && pending.k) { const p = pending; setTimeout(() => { try { w.InEdit && w.InEdit.scrollToKey(p.k, p.flash); } catch (e) {} }, 450); }
+  pending = null;
+  render();
+});
+$('page').addEventListener('change', e => go(e.target.value));
+
+/* ---------- desktop / phone ---------- */
+function setView(phone) {
+  document.body.classList.toggle('is-phone', phone);
+  $('vDesk').setAttribute('aria-pressed', String(!phone)); $('vPhone').setAttribute('aria-pressed', String(phone));
+  store.set('instrat.view', phone ? 'phone' : 'desk');
+}
+$('vDesk').onclick = () => setView(false);
+$('vPhone').onclick = () => setView(true);
+
+/* ---------- hide / show the dock ---------- */
+function setHidden(h) {
+  dock.hidden = h; $('show').hidden = !h; if (h) { panel.hidden = true; $('chg').setAttribute('aria-expanded', 'false'); }
+  store.set('instrat.dock', h ? 'hidden' : 'shown');
+}
+$('hide').onclick = () => setHidden(true);
+$('show').onclick = () => setHidden(false);
+
+/* ---------- edit mode ---------- */
+$('edit').onclick = () => {
+  H.editing = !H.editing;
+  $('edit').setAttribute('aria-pressed', String(H.editing));
+  $('hint').hidden = !H.editing; setStatus('');
+  const w = frameWin(); let k = null;
+  try { k = w && w.InEdit && w.InEdit.keyAtTop ? w.InEdit.keyAtTop() : null; } catch (e) {}
+  pending = k ? { k } : null;
+  try { w.location.reload(); } catch (e) { go(curPage); }
+};
+
+/* ---------- saved changes ---------- */
+function rebuild() {
+  const e = {};
+  docs.forEach(d => { if (d && d.page && d.k && typeof d.html === 'string') (e[d.page] = e[d.page] || {})[d.k] = d.html; });
+  H.edits = e;
+  const w = frameWin();
+  try { if (w && w.InEdit && w.InEdit.applyAll) w.InEdit.applyAll(e[w.InEdit.page] || {}); } catch (err) {}
+}
+const queue = {};
+function write(id, fn) { const run = (queue[id] || Promise.resolve()).catch(() => {}).then(fn); queue[id] = run; return run; }
+async function attempt(fn) {
+  try { return await fn(); }
+  catch (e) { if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 600 + Math.random() * 900)); return fn(); } throw e; }
+}
+function failed(e) {
+  const c = e && e.code;
+  if (c === 'invalid_argument' || c === 'not_granted') { readOnly = true; H.editing = false; $('edit').hidden = true; notice('This link is view only, so changes are not saved. Ask the owner for Contributor access.'); }
+  else if (c === 'quota_exceeded') notice('The change store is full. Undo some older changes, then try again.');
+  else notice('That change was not saved. Check your connection and try again.');
+  rebuild();
+}
+async function onEdit(page, k, html, was) {
+  if (!db || readOnly) { notice('Changes cannot be saved in this view.'); rebuild(); return; }
+  const id = page + '__' + k;
+  setStatus('Saving…');
+  try {
+    await write(id, () => attempt(() => db.doc('edits/' + id).set({ page, k, html, was: String(was || '').slice(0, 2000), by: myId, at: Date.now() })));
+    setStatus('Saved', 'ok');
+  } catch (e) { failed(e); }
+}
+async function onRevert(page, k) {
+  if (!db || readOnly) { rebuild(); return; }
+  const id = page + '__' + k;
+  setStatus('Saving…');
+  try { await write(id, () => attempt(() => db.doc('edits/' + id).delete())); setStatus('Restored the original', 'ok'); }
+  catch (e) { failed(e); }
+}
+
+/* ---------- changes panel ---------- */
+$('chg').onclick = () => { const open = panel.hidden; panel.hidden = !open; $('chg').setAttribute('aria-expanded', String(open)); place(); render(); };
+$('fPage').onclick = () => { filterAll = false; render(); };
+$('fAll').onclick = () => { filterAll = true; render(); };
+function place() { panel.style.bottom = (dock.getBoundingClientRect().height + 28) + 'px'; }
+window.addEventListener('resize', place);
+function ago(t) {
+  const s = (Date.now() - t) / 1000;
+  if (!(s >= 0)) return '';
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+function plain(html) { const d = new DOMParser().parseFromString('<body>' + String(html) + '</body>', 'text/html'); return d.body.textContent.replace(/\s+/g, ' ').trim(); }
+async function render() {
+  const all = [...docs.entries()].filter(([, d]) => d && d.page && d.k).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  const n = $('n'); n.textContent = all.length; n.dataset.n = all.length;
+  $('fPage').setAttribute('aria-pressed', String(!filterAll)); $('fAll').setAttribute('aria-pressed', String(filterAll));
+  if (panel.hidden) return;
+  const rows = filterAll ? all : all.filter(([, d]) => d.page === curPage);
+  const ids = [...new Set(rows.map(([, d]) => d.by).filter(x => typeof x === 'string'))];
+  const ps = user && ids.length ? await user.profiles(ids) : {};
+  list.replaceChildren();
+  if (!rows.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = filterAll ? 'No text has been changed yet.' : 'No text changed on this page yet. Turn on Edit text and click any heading, paragraph or label to change it.';
+    list.append(p); return;
+  }
+  for (const [id, d] of rows) {
+    const it = document.createElement('div'); it.className = 'item';
+    if (filterAll) { const w = document.createElement('div'); w.className = 'where'; w.textContent = PAGES[d.page] ? PAGES[d.page][1] : d.page; it.append(w); }
+    const now = document.createElement('div'); now.className = 'now'; now.textContent = plain(d.html);
+    const was = document.createElement('div'); was.className = 'was'; was.textContent = 'Was: ' + (d.was || '');
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const who = document.createElement('span'); who.className = 'who';
+    const p = d.by && ps[d.by];
+    if (p) { const img = document.createElement('img'); img.alt = ''; img.src = p.avatarUrl; who.append(img); }
+    who.append(document.createTextNode(((p && p.name) || 'Someone') + ', ' + ago(d.at)));
+    const acts = document.createElement('span'); acts.className = 'acts';
+    const show = document.createElement('button'); show.textContent = 'Show';
+    show.onclick = () => {
+      if (d.page === curPage) { const w = frameWin(); try { w.InEdit.scrollToKey(d.k, true); } catch (e) {} }
+      else go(d.page, { k: d.k, flash: true });
+    };
+    acts.append(show);
+    if (db && !readOnly) {
+      const undo = document.createElement('button'); undo.textContent = 'Undo';
+      let armed = null;
+      undo.onclick = () => {
+        if (!armed) { undo.textContent = 'Confirm undo'; undo.classList.add('sure'); armed = setTimeout(() => { armed = null; undo.textContent = 'Undo'; undo.classList.remove('sure'); }, 3500); return; }
+        clearTimeout(armed); undo.disabled = true; onRevert(d.page, d.k);
+      };
+      acts.append(undo);
+    }
+    meta.append(who, acts);
+    it.append(now, was, meta); list.append(it);
+  }
+}
+
+/* ---------- start ---------- */
+setView(store.get('instrat.view') === 'phone');
+setHidden(store.get('instrat.dock') === 'hidden');
+go(store.get('instrat.page') || 'start');
+
+(async () => {
+  if (!window.claude || !claude.use) return;
+  try { db = await claude.use('db'); } catch (e) { db = null; }
+  if (!db) return;
+  try { user = await claude.use('user'); } catch (e) { user = null; }
+  if (user) { try { myId = await user.id(); } catch (e) {} try { if ((await user.can('data.write')) === false) readOnly = true; } catch (e) {} }
+  $('chg').hidden = false;
+  if (!readOnly && frameOk) $('edit').hidden = false;
+  render();
+  const slow = setTimeout(() => { if (!docs.size) notice('Saved changes have not loaded yet.'); }, 10000);
+  db.collection('edits').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(slow);
+    const next = new Map(); snap.docs.forEach(s => { if (s.exists) next.set(s.id, s.data()); });
+    docs = next; rebuild(); render();
+  }, () => { clearTimeout(slow); notice('Saved changes could not load. Reload to try again.'); });
+})();
+}
+</script>
+
+</body></html>

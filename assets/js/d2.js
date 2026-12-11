@@ -1,3 +1,43 @@
+/* Mood board 'Partners at a glance': each group runs as three logo tickers (left, right, left) */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build(ul) {
+    if (ul.classList.contains('is-ticker')) return;
+    var items = [].slice.call(ul.children), rows = [[], [], []];
+    items.forEach(function (li, i) { rows[i % 3].push(li); });
+    ul.innerHTML = ''; ul.classList.add('is-ticker');
+    rows.forEach(function (set, r) {
+      if (!set.length) return;
+      var row = document.createElement('li'); row.className = 'lt-row lt-row--' + (r % 2 ? 'right' : 'left');
+      var move = document.createElement('div'); move.className = 'lt-move';
+      var a = document.createElement('ul'); a.className = 'lt-set';
+      set.forEach(function (li) { a.appendChild(li); });
+      move.appendChild(a); row.appendChild(move); ul.appendChild(row);
+    });
+  }
+  function fill(panel) {
+    if (reduce) return;
+    var w = panel.clientWidth; if (!w) return;
+    panel.querySelectorAll('.lt-row').forEach(function (row) {
+      var move = row.querySelector('.lt-move'), a = move.querySelector('.lt-set');
+      if (row.getAttribute('data-filled') === String(w)) return;
+      [].slice.call(move.querySelectorAll('.lt-set[aria-hidden]')).forEach(function (u) { u.remove(); });
+      [].slice.call(a.querySelectorAll('[data-clone]')).forEach(function (u) { u.remove(); });
+      var orig = [].slice.call(a.children), guard = 0;
+      while (a.scrollWidth < w && guard++ < 12) orig.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('data-clone', ''); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('[data-k]').forEach(function (e) { e.removeAttribute('data-k'); }); a.appendChild(c); });
+      var b = a.cloneNode(true); b.setAttribute('aria-hidden', 'true'); b.querySelectorAll('[data-k]').forEach(function (e) { e.removeAttribute('data-k'); });
+      move.appendChild(b);
+      move.style.setProperty('--dur', Math.round(a.scrollWidth / 38) + 's');
+      row.setAttribute('data-filled', String(w)); row.classList.add('is-run');
+    });
+  }
+  window.D2Ticker = { fill: fill };
+  var sec = document.querySelector('[data-logo-grid]'); if (!sec) return;
+  sec.querySelectorAll('.logos__grid').forEach(build);
+  var go = function () { sec.querySelectorAll('.logos__panel:not([hidden])').forEach(fill); };
+  go(); window.addEventListener('load', go);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(go, 200); });
+})();
 /* Direction 2 · Purposeful Simplicity: page behaviour. Each block runs only if its section exists. */
 (function () {
   var K = window.InKit, motion = K.motion, reduce = K.reduce;
@@ -57,14 +97,15 @@
     if (lg) {
       var lgSel = K.tabs(lg, function (k) {
         var p = $('[data-panel="' + k + '"]', lg);
-        if (p && motion) gsap.fromTo(p.querySelectorAll('li'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.025, ease: 'expo.out' });
+        if (p && window.D2Ticker) window.D2Ticker.fill(p);
+        if (p && motion) gsap.fromTo(p.querySelectorAll('.lt-row').length ? p.querySelectorAll('.lt-row') : p.querySelectorAll('li'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out' });
       });
       /* The groups take turns on their own, so nobody has to click to see the other logos */
       var lgTabs = $$('[data-tab]', lg);
       var lgTour = K.autoTour(lg, function () {
         var k = lgTabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
         lgSel(lgTabs[(k + 1) % lgTabs.length].getAttribute('data-tab'));
-      }, { every: 7000, holds: [$('.logos__grid', lg)] });
+      }, { every: 7000, holds: $$('.logos__grid', lg) });
       lgTabs.forEach(function (t) { t.addEventListener('click', function () { lgTour.touch(); }); });
     }
 
@@ -161,7 +202,7 @@
         k = (k + places.length) % places.length; if (k === cur && !instant) return;
         cur = k; var id = places[k].id;
         chipsM.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-map-pick') === id)); });
-        count.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(places.length).padStart(2, '0');
+        count.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(places.length).padStart(2, '0'); runTimer(7000);
         if (flying) { flying.kill(); flying = null; }
         if (instant || !motion || !view) { apply(target(id)); land(id, false); showCard(id); return; }
         leave();
@@ -171,11 +212,15 @@
           onComplete: function () { flying = null; apply(target(id)); land(id, true); showCard(id); } });
       };
       /* The map tours the places on its own, every 7 seconds, while the section is on screen */
+      var timerEl = $('[data-map-timer]', map);
+      function runTimer(ms) { if (!timerEl) return; timerEl.classList.remove('is-run'); void timerEl.offsetWidth; timerEl.style.setProperty('--t', ms + 'ms'); timerEl.classList.add('is-run'); }
       var mapTour = K.autoTour(map, function () { if (!flying) show(cur + 1); }, { every: 7000, holds: [card, $('.map__nav', map)].concat(chipsM) });
+      var tourTouch = mapTour.touch; mapTour.touch = function () { tourTouch(); runTimer(16000); };
       chipsM.forEach(function (c) { c.addEventListener('click', function () { show(places.findIndex(function (p) { return p.id === c.getAttribute('data-map-pick'); })); mapTour.touch(); }); });
       $$('[data-map-step]', map).forEach(function (b) { b.addEventListener('click', function () { show(cur + parseInt(b.getAttribute('data-map-step'), 10)); mapTour.touch(); }); });
       var start = places.findIndex(function (p) { return p.id === 'united-kingdom'; });
       show(start, true);
+      if ('IntersectionObserver' in window && timerEl) new IntersectionObserver(function (es) { if (es[0].isIntersecting) runTimer(7000); }, { threshold: 0.35 }).observe(map);
       var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!flying) { apply(target(places[cur].id)); drawOverlay(places[cur].id, false); } }, 150); });
     }
 
@@ -233,3 +278,8 @@
 /* Design system: a small map sample, cut from the same world map */
 (function(){var K=window.InKit;K.ready(function(){var m=document.querySelector('[data-map-mini]');if(!m||!window.MAP_WORLD)return;var v=window.MAP_WORLD.places['belgium'];var a=m.clientWidth/m.clientHeight,W=Math.max(v.w,v.h*a)*1.1,H=W/a;
 m.innerHTML='<svg class="wmap" viewBox="'+(v.ux-0.5*W)+' '+(v.uy-0.5*H)+' '+W+' '+H+'" preserveAspectRatio="none"><g class="wdet is-on"><path class="m-o" d="'+v.detail+'"/><path class="m-f is-lit" d="'+v.focus+'"/></g></svg>';});})();
+
+/* Mood board pass: khaki progress bar under the sticky Impact heading */
+(function(){var bar=document.querySelector('[data-stats-bar]'),list=document.querySelector('[data-stats]');if(!bar||!list)return;
+var f=function(){var r=list.getBoundingClientRect(),h=window.innerHeight,p=(h*0.6-r.top)/Math.max(1,r.height-h*0.2);bar.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3));};
+window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();})();

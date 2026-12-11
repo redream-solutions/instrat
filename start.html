@@ -1,0 +1,86 @@
+<!doctype html>
+<html data-page="start" lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InStrat website · High-fidelity prototype</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+body{background:#fff;color:#1D1A1A}
+.ix{max-width:1320px;margin:0 auto;padding:40px clamp(20px,4vw,56px) 56px}
+.ix-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:28px;border-bottom:1px solid #E5E4E4}
+.ix-top img{width:150px;height:auto}
+.ix-top p{font-size:14px;color:#61645C}
+.ix h1{font:500 clamp(40px,5.4vw,76px)/1 var(--f-display);letter-spacing:-.04em;margin:56px 0 18px;max-width:18ch}
+.ix-lead{font-size:18px;color:#55554E;max-width:66ch}
+.ix-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.ix-card{border-radius:20px;overflow:hidden;background:#F1EFE3;display:flex;flex-direction:column}
+.ix-card--2{background:#E8EBE3}
+.ix-prev{display:block;aspect-ratio:16/10;overflow:hidden}
+.ix-prev img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ix-prev:hover img{transform:scale(1.03)}
+.ix-body{padding:28px 30px 32px}
+.ix-k{font:600 12.5px/1.3 var(--f-text);letter-spacing:.13em;text-transform:uppercase;color:#394929}
+.ix-body h2{font:500 clamp(28px,2.8vw,40px)/1.05 var(--f-display);letter-spacing:-.03em;margin:10px 0 12px}
+.ix-body>p{font-size:15.5px;color:#55554E;max-width:56ch}
+.ix-kw{display:flex;flex-wrap:wrap;margin:16px 0 22px}
+.ix-kw li{font:500 15px/1.3 var(--f-display);color:#394929}
+.ix-kw li+li::before{content:"·";margin:0 10px;color:#8A8A80}
+.ix-links{display:flex;flex-wrap:wrap;gap:8px}
+.ix-links a{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;background:#fff;text-decoration:none;font-weight:600;font-size:15px;color:#1D1A1A;transition:background .2s,color .2s}
+.ix-links a:first-child{background:#394929;color:#fff}
+.ix-links a:hover{background:#1D1A1A;color:#fff}
+.ix-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid #E5E4E4}
+.ix-notes h3{font:500 19px/1.2 var(--f-display);margin-bottom:8px}
+.ix-notes p{font-size:15px;color:#55554E}
+.ix-deck{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:24px;padding:26px 30px;border-radius:20px;background:#394929;color:#fff;text-decoration:none;transition:background .3s}
+.ix-deck:hover{background:#2C3A1F}
+.ix-deck .ix-k{color:#C9D46E}
+.ix-deck h2{font:500 clamp(24px,2.4vw,32px)/1.1 var(--f-display);letter-spacing:-.02em;margin:8px 0 6px}
+.ix-deck p:not(.ix-k){font-size:15.5px;color:rgba(255,255,255,.8);max-width:70ch}
+.ix-deck .go{flex:none;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:8px;background:#fff;color:#1D1A1A;font-weight:600;font-size:15px}
+@media(max-width:860px){.ix-deck{flex-direction:column;align-items:flex-start}}
+.ix-foot{margin-top:48px;font-size:13.5px;color:#8A8A80}
+@media(max-width:860px){.ix-grid,.ix-notes{grid-template-columns:1fr}.ix-top{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="ix">
+  <div class="ix-top"><img src="assets/logos/instrat-colour.svg" alt="InStrat Global Health Solutions"><p data-k="k2d04fa38">Website redesign · High-fidelity prototype · December 2026</p></div>
+  <h1 data-k="k420c2c52">Two design directions, built with InStrat’s own words and photographs</h1>
+  <p data-k="k0bff5152" class="ix-lead">Each direction is a clickable prototype of the Home page, the About page and the CommTB platform page, with a design system page that shows its colours, type and components. Once a direction is chosen, the rest of the site is designed in it.</p>
+  <div class="ix-grid">
+    <article class="ix-card ix-card--1">
+      <a class="ix-prev" href="direction-1/index.html"><img src="assets/img/preview-d1.webp" alt="Preview of the Patterns of Progress homepage"></a>
+      <div class="ix-body">
+        <p data-k="k785c7e00" class="ix-k">Direction 1</p>
+        <h2 data-k="kd1214ffd">Patterns of Progress</h2>
+        <p data-k="kbe40414f">A visual language built around connection and continuous progress. Geometric forms, recurring patterns and interconnected shapes represent the different parts of a healthcare system working together. The identity feels expressive and recognisable while maintaining a sense of structure and professionalism.</p>
+        <ul class="ix-kw"><li data-k="k99cd6a87">Pattern-driven</li><li data-k="k8a532b3e">Dynamic</li><li data-k="k28ff6bf6">Structured</li><li data-k="k507446f6">Bold</li></ul>
+        <div data-k="ke25655f4" class="ix-links"><a href="direction-1/index.html">Home</a><a href="direction-1/about.html">About</a><a href="direction-1/commtb.html">CommTB page</a><a href="direction-1/design-system.html">Design system</a></div>
+      </div>
+    </article>
+    <article class="ix-card ix-card--2">
+      <a class="ix-prev" href="direction-2/index.html"><img src="assets/img/preview-d2.webp" alt="Preview of the Purposeful Simplicity homepage"></a>
+      <div class="ix-body">
+        <p data-k="k5bb325ca" class="ix-k">Direction 2</p>
+        <h2 data-k="k9f416612">Purposeful Simplicity</h2>
+        <p data-k="kcfa36a25">A visual language with generous white space, confident typography and restrained use of colour allow the work and impact of InStrat to speak for themselves. Every element has a purpose, creating an experience that feels refined, credible and effortless to navigate.</p>
+        <ul class="ix-kw"><li data-k="k41a395bc">Minimal</li><li data-k="k343bc112">Editorial</li><li data-k="kbb590147">Refined</li><li data-k="k16991918">Confident</li></ul>
+        <div data-k="ke25655f4-2" class="ix-links"><a href="direction-2/index.html">Home</a><a href="direction-2/about.html">About</a><a href="direction-2/commtb.html">CommTB page</a><a href="direction-2/design-system.html">Design system</a></div>
+      </div>
+    </article>
+  </div>
+  <a class="ix-deck" href="moodboard.html">
+    <div><p class="ix-k">Mood board · live</p><h2>See both directions side by side, slide by slide</h2><p>The visual directions deck, with the reasoning for each section beside the live prototype page. It updates itself whenever the prototype changes.</p></div>
+    <span class="go">Open the mood board →</span>
+  </a>
+  <div class="ix-notes">
+    <div><h3 data-k="k6b270eea">What to look at</h3><p data-k="k0c7df5c4">The overall feel, the shapes and colour balance, how each page reads from top to bottom, and the motion as you scroll.</p></div>
+    <div><h3 data-k="k3d1850da">Content</h3><p data-k="ke47d7658">Copy from InStrat’s website copy and platform pages (December 2026). Photographs are InStrat’s own; partner logos come from InStrat’s partner list.</p></div>
+    <div><h3 data-k="k07f421d3">Links</h3><p data-k="k9161e835">Pages that are designed after a direction is chosen show a short note when clicked. Email and WhatsApp links open as normal.</p></div>
+  </div>
+  <p data-k="k0dfebecf" class="ix-foot">Prepared by Redream Solutions for InStrat Global Health Solutions.</p>
+</div>
+<script src="assets/js/live-edit.js"></script></body>
+</html>
